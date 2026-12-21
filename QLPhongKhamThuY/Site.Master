@@ -1,0 +1,184 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.Master.cs" Inherits="QLPhongKhamThuY.SiteMaster" %>
+
+<!DOCTYPE html>
+<html lang="vi">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- Tiêu đề trang (Các trang con sẽ tự điền tên vào đây) -->
+    <title><%: Page.Title %> - Phòng Khám Thú Y PetCare</title>
+
+    <!-- Bootstrap 5 (Giúp giao diện đẹp, tự động co giãn trên máy tính/điện thoại) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <!-- Bộ icon FontAwesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet" />
+
+    <!-- CSS tùy chỉnh nhẹ cho đẹp mắt -->
+    <style>
+        body {
+            background-color: #f4f9f8; /* Màu nền xanh nhạt dịu mắt */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        /* Thanh menu trên cùng */
+        .navbar-custom {
+            background: linear-gradient(90deg, #0f766e, #14b8a6);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+        }
+        .navbar-custom .navbar-brand {
+            font-weight: 700;
+            font-size: 1.35rem;
+            color: #ffffff !important;
+        }
+        .navbar-custom .nav-link {
+            color: #e6fffa !important;
+            font-weight: 500;
+            margin: 0 4px;
+            border-radius: 6px;
+            transition: all 0.2s;
+        }
+        .navbar-custom .nav-link:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+            color: #ffffff !important;
+        }
+        /* Khung chứa nội dung của từng trang con */
+        .main-content {
+            flex: 1;
+            padding: 25px 0;
+        }
+        .content-card {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+        /* Chân trang */
+        footer {
+            background-color: #134e4a;
+            color: #ccfbf1;
+            padding: 20px 0;
+            margin-top: auto;
+        }
+        /* Làm đẹp bảng GridView mặc định của ASP.NET cho cả nhóm */
+        .table-aspnet th {
+            background-color: #0f766e;
+            color: white;
+            text-align: center;
+        }
+        .table-aspnet td {
+            vertical-align: middle;
+        }
+    </style>
+
+    <!-- Nơi các trang con nhét CSS riêng (nếu có) -->
+    <asp:ContentPlaceHolder ID="HeadContent" runat="server" />
+</head>
+<body>
+    <form id="form1" runat="server">
+        <!-- ===================== THANH MENU TRÊN CÙNG (HEADER) ===================== -->
+        <nav class="navbar navbar-expand-lg navbar-dark navbar-custom sticky-top">
+            <div class="container">
+                <!-- Logo phòng khám -->
+                <a class="navbar-brand" href="Default.aspx">
+                    <i class="fa-solid fa-paw me-2"></i>PetCare Clinic
+                </a>
+
+                <!-- Nút thu gọn menu khi xem trên màn hình nhỏ -->
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainMenu">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="mainMenu">
+                    <!-- CÁC MENU CHÍNH BÊN TRÁI (Dùng cho khách hàng) -->
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a class="nav-link" href="Default.aspx"><i class="fa-solid fa-house me-1"></i>Trang chủ</a>
+                        </li>
+                        <!-- [SV 1] Trang Dịch vụ -->
+                        <li class="nav-item">
+                            <a class="nav-link" href="DichVu.aspx"><i class="fa-solid fa-briefcase-medical me-1"></i>Dịch vụ</a>
+                        </li>
+                        <!-- [SV 2] Trang Bác sĩ -->
+                        <li class="nav-item">
+                            <a class="nav-link" href="BacSi.aspx"><i class="fa-solid fa-user-doctor me-1"></i>Bác sĩ</a>
+                        </li>
+                        <!-- [SV 3] Trang Thú cưng (chỉ hiện khi đã đăng nhập) -->
+                        <li class="nav-item" id="menuThuCung" runat="server" visible="false">
+                            <a class="nav-link" href="ThuCung.aspx"><i class="fa-solid fa-dog me-1"></i>Thú cưng của tôi</a>
+                        </li>
+                        <!-- [SV 4] Trang Đặt lịch khám -->
+                        <li class="nav-item">
+                            <a class="nav-link" href="DatLich.aspx"><i class="fa-solid fa-calendar-check me-1"></i>Đặt lịch khám</a>
+                        </li>
+
+                        <!-- MENU QUẢN TRỊ (CHỈ HIỆN KHI ĐĂNG NHẬP BẰNG QUYỀN 'Admin') -->
+                        <li class="nav-item dropdown" id="menuAdmin" runat="server" visible="false">
+                            <a class="nav-link dropdown-toggle text-warning fw-bold" href="#" data-bs-toggle="dropdown">
+                                <i class="fa-solid fa-gear me-1"></i>Quản trị Admin
+                            </a>
+                            <ul class="dropdown-menu shadow">
+                                <!-- [SV 1] -->
+                                <li><a class="dropdown-item" href="Admin_DichVu.aspx"><i class="fa-solid fa-list me-2"></i>Quản lý Dịch vụ</a></li>
+                                <!-- [SV 2] -->
+                                <li><a class="dropdown-item" href="Admin_BacSi.aspx"><i class="fa-solid fa-user-doctor me-2"></i>Quản lý Bác sĩ</a></li>
+                                <!-- [SV 4] -->
+                                <li><a class="dropdown-item" href="Admin_LichHen.aspx"><i class="fa-solid fa-calendar-days me-2"></i>Duyệt Lịch hẹn</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+
+                    <!-- KHU VỰC TÀI KHOẢN BÊN PHẢI [SV 3] -->
+                    <div class="d-flex align-items-center gap-2">
+                        <!-- Hiện khi CHƯA đăng nhập -->
+                        <asp:Panel ID="pnlChuaDangNhap" runat="server" CssClass="d-flex gap-2">
+                            <a href="DangNhap.aspx" class="btn btn-outline-light btn-sm px-3">
+                                <i class="fa-solid fa-right-to-bracket me-1"></i>Đăng nhập
+                            </a>
+                            <a href="DangKy.aspx" class="btn btn-warning btn-sm px-3 fw-semibold">
+                                <i class="fa-solid fa-user-plus me-1"></i>Đăng ký
+                            </a>
+                        </asp:Panel>
+
+                        <!-- Hiện khi ĐÃ đăng nhập -->
+                        <asp:Panel ID="pnlDaDangNhap" runat="server" Visible="false" CssClass="d-flex align-items-center gap-2">
+                            <span class="text-white small">
+                                <i class="fa-solid fa-circle-user me-1"></i>
+                                Xin chào, <asp:Label ID="lblHoTen" runat="server" CssClass="fw-bold"></asp:Label>
+                            </span>
+                            <asp:Button ID="btnDangXuat" runat="server" Text="Đăng xuất"
+                                CssClass="btn btn-danger btn-sm"
+                                OnClick="btnDangXuat_Click" CausesValidation="false" />
+                        </asp:Panel>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- ===================== NỘI DUNG RIÊNG CỦA TỪNG TRANG CON ===================== -->
+        <main class="main-content">
+            <div class="container">
+                <div class="content-card">
+                    <!-- Từng thành viên sẽ code trang của mình lồng vào đúng vị trí này -->
+                    <asp:ContentPlaceHolder ID="MainContent" runat="server">
+                    </asp:ContentPlaceHolder>
+                </div>
+            </div>
+        </main>
+
+        <!-- ===================== CHÂN TRANG (FOOTER) ===================== -->
+        <footer>
+            <div class="container text-center">
+                <h6 class="fw-bold mb-1"><i class="fa-solid fa-paw me-1"></i>PHÒNG KHÁM THÚ Y PETCARE</h6>
+                <p class="small mb-1">Địa chỉ: 123 Đường Nguyễn Huệ, TP. Cao Lãnh, Đồng Tháp &nbsp;|&nbsp; Hotline: 0901 234 567</p>
+                <p class="small mb-0 opacity-75">Giờ mở cửa: 08:00 – 20:00 (Thứ 2 đến Chủ Nhật) &nbsp;|&nbsp; © 2026 Đồ án LT Web ASP.NET</p>
+            </div>
+        </footer>
+    </form>
+
+    <!-- Bootstrap JS (Bắt buộc để menu Dropdown và nút thu gọn hoạt động) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
