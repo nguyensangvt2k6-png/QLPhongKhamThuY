@@ -61,14 +61,44 @@
     <Reference Include="System.EnterpriseServices" />
   </ItemGroup>
   <ItemGroup>
+    <Content Include="Admin_DichVu.aspx" />
+    <Content Include="Admin_LichHen.aspx" />
+    <Content Include="bin\QLPhongKhamThuY.dll" />
+    <Content Include="bin\QLPhongKhamThuY.pdb" />
+    <Content Include="DatLich.aspx" />
     <Content Include="Default.aspx" />
+    <Content Include="DichVu.aspx" />
     <Content Include="Global.asax" />
+    <Content Include="obj\Debug\QLPhongKhamThuY.csproj.FileListAbsolute.txt" />
+    <Content Include="obj\Debug\QLPhongKhamThuY.dll" />
+    <Content Include="obj\Debug\QLPhongKhamThuY.pdb" />
     <Content Include="Web.config" />
     <Content Include="DangNhap.aspx" />
     <Content Include="DangKy.aspx" />
     <Content Include="ThuCung.aspx" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Admin_DichVu.aspx.cs">
+      <DependentUpon>Admin_DichVu.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Admin_DichVu.aspx.designer.cs">
+      <DependentUpon>Admin_DichVu.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Admin_LichHen.aspx.cs">
+      <DependentUpon>Admin_LichHen.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Admin_LichHen.aspx.designer.cs">
+      <DependentUpon>Admin_LichHen.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="DatLich.aspx.cs">
+      <DependentUpon>DatLich.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="DatLich.aspx.designer.cs">
+      <DependentUpon>DatLich.aspx</DependentUpon>
+    </Compile>
     <Compile Include="Default.aspx.cs">
       <DependentUpon>Default.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -76,9 +106,17 @@
     <Compile Include="Default.aspx.designer.cs">
       <DependentUpon>Default.aspx</DependentUpon>
     </Compile>
+    <Compile Include="DichVu.aspx.cs">
+      <DependentUpon>DichVu.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="DichVu.aspx.designer.cs">
+      <DependentUpon>DichVu.aspx</DependentUpon>
+    </Compile>
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
+    <Compile Include="obj\Debug\.NETFramework,Version=v4.7.2.AssemblyAttributes.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Site.Master.cs">
       <DependentUpon>Site.Master</DependentUpon>
@@ -111,6 +149,11 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="Site.Master" />
+    <Content Include="obj\Debug\DesignTimeResolveAssemblyReferences.cache" />
+    <Content Include="obj\Debug\DesignTimeResolveAssemblyReferencesInput.cache" />
+    <Content Include="obj\Debug\QLPhongKhamThuY.csproj.AssemblyReference.cache" />
+    <Content Include="obj\Debug\QLPhongKhamThuY.csproj.CoreCompileInputs.cache" />
+    <Content Include="bin\QLPhongKhamThuY.dll.config" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
@@ -121,6 +164,7 @@
   <ItemGroup>
     <Folder Include="App_Data\" />
     <Folder Include="Models\" />
+    <Folder Include="obj\Debug\TempPE\" />
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>

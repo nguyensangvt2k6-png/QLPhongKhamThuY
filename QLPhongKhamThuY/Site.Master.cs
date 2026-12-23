@@ -1,13 +1,13 @@
 ﻿using System;
 using System.Web.UI;
 
-namespace QLPhongKhamThuY // Đổi tên này cho giống tên Project của nhóm bạn
+namespace QLPhongKhamThuY
 {
     public partial class SiteMaster : MasterPage
     {
         protected void Page_Load(object sender, EventArgs e)
         {
-            // Kiểm tra xem người dùng đã đăng nhập chưa (dựa vào Session từ trang DangNhap.aspx của SV 3)
+            // Kiểm tra xem người dùng đã đăng nhập chưa
             if (Session["HoTen"] != null)
             {
                 // ĐÃ ĐĂNG NHẬP: ẩn nút Đăng nhập/Đăng ký, hiện lời chào và nút Đăng xuất
@@ -15,26 +15,30 @@ namespace QLPhongKhamThuY // Đổi tên này cho giống tên Project của nh�
                 pnlDaDangNhap.Visible = true;
                 lblHoTen.Text = Session["HoTen"].ToString();
 
-                // Hiện menu "Thú cưng của tôi"
-                menuThuCung.Visible = true;
-
-                // Nếu quyền là "Admin" thì mới hiện menu Quản trị Admin
+                // Phân quyền hiển thị menu
                 if (Session["Quyen"] != null && Session["Quyen"].ToString() == "Admin")
                 {
+                    // Là Admin: hiện menu Quản trị, ẩn 2 menu riêng của khách
                     menuAdmin.Visible = true;
+                    menuThuCung.Visible = false;
+                    menuDatLich.Visible = false;
                 }
                 else
                 {
+                    // Là Khách hàng: hiện Thú cưng & Đặt lịch, ẩn menu Admin
                     menuAdmin.Visible = false;
+                    menuThuCung.Visible = true;
+                    menuDatLich.Visible = true;
                 }
             }
             else
             {
-                // CHƯA ĐĂNG NHẬP: chỉ hiện nút Đăng nhập / Đăng ký
+                // CHƯA ĐĂNG NHẬP: chỉ hiện nút Đăng nhập / Đăng ký và Đặt lịch
                 pnlChuaDangNhap.Visible = true;
                 pnlDaDangNhap.Visible = false;
                 menuThuCung.Visible = false;
                 menuAdmin.Visible = false;
+                menuDatLich.Visible = true;
             }
         }
 

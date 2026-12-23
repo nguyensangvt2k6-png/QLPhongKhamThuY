@@ -7,7 +7,7 @@ namespace QLPhongKhamThuY
 {
     public partial class DangNhap : System.Web.UI.Page
     {
-        string strConn = ConfigurationManager.ConnectionStrings["QLPhongKhamThuYConnectionString"].ConnectionString;
+        string strConn = ConfigurationManager.ConnectionStrings["QLPhongKhamThuY"].ConnectionString;
 
         protected void Page_Load(object sender, EventArgs e)
         {

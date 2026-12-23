@@ -105,12 +105,12 @@
                         <li class="nav-item">
                             <a class="nav-link" href="BacSi.aspx"><i class="fa-solid fa-user-doctor me-1"></i>Bác sĩ</a>
                         </li>
-                        <!-- [SV 3] Trang Thú cưng (chỉ hiện khi đã đăng nhập) -->
+                        <!-- [SV 3] Trang Thú cưng (chỉ hiện cho Khách hàng đã đăng nhập) -->
                         <li class="nav-item" id="menuThuCung" runat="server" visible="false">
                             <a class="nav-link" href="ThuCung.aspx"><i class="fa-solid fa-dog me-1"></i>Thú cưng của tôi</a>
                         </li>
-                        <!-- [SV 4] Trang Đặt lịch khám -->
-                        <li class="nav-item">
+                        <!-- [SV 4] Trang Đặt lịch khám (ẩn khi đăng nhập bằng Admin) -->
+                        <li class="nav-item" id="menuDatLich" runat="server">
                             <a class="nav-link" href="DatLich.aspx"><i class="fa-solid fa-calendar-check me-1"></i>Đặt lịch khám</a>
                         </li>
 
