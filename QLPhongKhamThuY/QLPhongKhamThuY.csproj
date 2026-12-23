@@ -61,7 +61,9 @@
     <Reference Include="System.EnterpriseServices" />
   </ItemGroup>
   <ItemGroup>
+    <Content Include="Admin_DichVu.aspx" />
     <Content Include="Default.aspx" />
+    <Content Include="DichVu.aspx" />
     <Content Include="Global.asax" />
     <Content Include="Web.config" />
     <Content Include="DangNhap.aspx" />
@@ -69,12 +71,26 @@
     <Content Include="ThuCung.aspx" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Admin_DichVu.aspx.cs">
+      <DependentUpon>Admin_DichVu.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Admin_DichVu.aspx.designer.cs">
+      <DependentUpon>Admin_DichVu.aspx</DependentUpon>
+    </Compile>
     <Compile Include="Default.aspx.cs">
       <DependentUpon>Default.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="Default.aspx.designer.cs">
       <DependentUpon>Default.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="DichVu.aspx.cs">
+      <DependentUpon>DichVu.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="DichVu.aspx.designer.cs">
+      <DependentUpon>DichVu.aspx</DependentUpon>
     </Compile>
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>

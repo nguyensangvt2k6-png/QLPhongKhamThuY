@@ -15,7 +15,7 @@
                         <label class="form-label fw-semibold">Tên đăng nhập <span class="text-danger">*</span></label>
                         <div class="input-group">
                             <span class="input-group-text bg-light"><i class="fa-solid fa-user text-teal"></i></span>
-                            <asp:TextBox ID="txtTenDangNhap" runat="server" CssClass="form-control" placeholder="Nhập tên đăng nhập..."></asp:TextBox>
+                            <asp:TextBox ID="txtTenDangNhap" runat="server" MaxLength="50" CssClass="form-control" placeholder="Nhập tên đăng nhập..."></asp:TextBox>
                         </div>
                         <asp:RequiredFieldValidator ID="rfvUser" runat="server" ControlToValidate="txtTenDangNhap"
                             ErrorMessage="Vui lòng nhập tên đăng nhập!" CssClass="text-danger small" Display="Dynamic" />
@@ -25,7 +25,7 @@
                         <label class="form-label fw-semibold">Mật khẩu <span class="text-danger">*</span></label>
                         <div class="input-group">
                             <span class="input-group-text bg-light"><i class="fa-solid fa-lock"></i></span>
-                            <asp:TextBox ID="txtMatKhau" runat="server" CssClass="form-control" TextMode="Password" placeholder="Nhập mật khẩu..."></asp:TextBox>
+                            <asp:TextBox ID="txtMatKhau" runat="server" MaxLength="128" CssClass="form-control" TextMode="Password" placeholder="Nhập mật khẩu..."></asp:TextBox>
                         </div>
                         <asp:RequiredFieldValidator ID="rfvPass" runat="server" ControlToValidate="txtMatKhau"
                             ErrorMessage="Vui lòng nhập mật khẩu!" CssClass="text-danger small" Display="Dynamic" />

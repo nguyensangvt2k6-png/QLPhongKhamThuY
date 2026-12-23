@@ -13,7 +13,7 @@ namespace QLPhongKhamThuY // Đổi tên này cho giống tên Project của nh�
                 // ĐÃ ĐĂNG NHẬP: ẩn nút Đăng nhập/Đăng ký, hiện lời chào và nút Đăng xuất
                 pnlChuaDangNhap.Visible = false;
                 pnlDaDangNhap.Visible = true;
-                lblHoTen.Text = Session["HoTen"].ToString();
+                lblHoTen.Text = Server.HtmlEncode(Convert.ToString(Session["HoTen"]));
 
                 // Hiện menu "Thú cưng của tôi"
                 menuThuCung.Visible = true;

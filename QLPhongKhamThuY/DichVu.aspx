@@ -17,7 +17,7 @@
 
     <!-- Nguồn dữ liệu: lấy toàn bộ dịch vụ từ bảng DichVu -->
     <asp:SqlDataSource ID="dsDichVu" runat="server"
-        ConnectionString="<%$ ConnectionStrings:QLPhongKhamConn %>"
+       ConnectionString="<%$ ConnectionStrings:QLPhongKhamThuYConnectionString %>"
         SelectCommand="SELECT MaDV, TenDV, DonGia, MoTa FROM DichVu ORDER BY TenDV"></asp:SqlDataSource>
 
     <!-- Hiển thị mỗi dịch vụ thành 1 thẻ (card) Bootstrap -->

@@ -11,7 +11,7 @@
 
     <!-- ===== NGUỒN DỮ LIỆU: bảng DichVu (Chọn / Thêm / Sửa / Xóa) ===== -->
     <asp:SqlDataSource ID="dsDichVu" runat="server"
-        ConnectionString="<%$ ConnectionStrings:QLPhongKhamConn %>"
+        ConnectionString="<%$ ConnectionStrings:QLPhongKhamThuYConnectionString %>"
         SelectCommand="SELECT MaDV, TenDV, DonGia, MoTa FROM DichVu WHERE TenDV LIKE N'%' + @TuKhoa + N'%' ORDER BY MaDV"
         InsertCommand="INSERT INTO DichVu (TenDV, DonGia, MoTa) VALUES (@TenDV, @DonGia, @MoTa)"
         UpdateCommand="UPDATE DichVu SET TenDV = @TenDV, DonGia = @DonGia, MoTa = @MoTa WHERE MaDV = @MaDV"

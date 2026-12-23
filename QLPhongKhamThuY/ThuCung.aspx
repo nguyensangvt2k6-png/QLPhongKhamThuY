@@ -22,7 +22,7 @@
             <div class="row g-3">
                 <div class="col-md-3">
                     <label class="form-label fw-semibold">Tên thú cưng <span class="text-danger">*</span></label>
-                    <asp:TextBox ID="txtTenThuCung" runat="server" CssClass="form-control" placeholder="VD: Milo, Bơ..."></asp:TextBox>
+                    <asp:TextBox ID="txtTenThuCung" runat="server" MaxLength="100" CssClass="form-control" placeholder="VD: Milo, Bơ..."></asp:TextBox>
                     <asp:RequiredFieldValidator ID="rfvTen" runat="server" ControlToValidate="txtTenThuCung"
                         ErrorMessage="Nhập tên thú cưng!" CssClass="text-danger small" Display="Dynamic" ValidationGroup="ThemTC" />
                 </div>
@@ -38,7 +38,7 @@
 
                 <div class="col-md-3">
                     <label class="form-label fw-semibold">Giống loài</label>
-                    <asp:TextBox ID="txtGiong" runat="server" CssClass="form-control" placeholder="VD: Poodle, Corgi..."></asp:TextBox>
+                    <asp:TextBox ID="txtGiong" runat="server" MaxLength="100" CssClass="form-control" placeholder="VD: Poodle, Corgi..."></asp:TextBox>
                 </div>
 
                 <div class="col-md-3">
@@ -46,8 +46,6 @@
                     <asp:TextBox ID="txtCanNang" runat="server" CssClass="form-control" placeholder="VD: 4.5"></asp:TextBox>
                     <asp:RequiredFieldValidator ID="rfvCN" runat="server" ControlToValidate="txtCanNang"
                         ErrorMessage="Nhập cân nặng!" CssClass="text-danger small" Display="Dynamic" ValidationGroup="ThemTC" />
-                    <asp:CompareValidator ID="cvCN" runat="server" ControlToValidate="txtCanNang" Operator="GreaterThan"
-                        ValueToCompare="0" Type="Double" ErrorMessage="Cân nặng phải > 0!" CssClass="text-danger small" Display="Dynamic" ValidationGroup="ThemTC" />
                 </div>
 
                 <div class="col-12 d-flex align-items-center gap-3 mt-3">
@@ -74,16 +72,16 @@
 
                 <asp:TemplateField HeaderText="Tên thú cưng">
                     <ItemTemplate>
-                        <span class="fw-bold text-dark"><%# Eval("TenThuCung") %></span>
+                        <span class="fw-bold text-dark"><%#: Eval("TenThuCung") %></span>
                     </ItemTemplate>
                     <EditItemTemplate>
-                        <asp:TextBox ID="txtEditTen" runat="server" Text='<%# Bind("TenThuCung") %>' CssClass="form-control form-control-sm" />
+                        <asp:TextBox ID="txtEditTen" runat="server" MaxLength="100" Text='<%# Bind("TenThuCung") %>' CssClass="form-control form-control-sm" />
                     </EditItemTemplate>
                 </asp:TemplateField>
 
                 <asp:TemplateField HeaderText="Loài" ItemStyle-CssClass="text-center">
                     <ItemTemplate>
-                        <span class="badge bg-info text-dark"><%# Eval("Loai") %></span>
+                        <span class="badge bg-info text-dark"><%#: Eval("Loai") %></span>
                     </ItemTemplate>
                     <EditItemTemplate>
                         <asp:DropDownList ID="ddlEditLoai" runat="server" SelectedValue='<%# Bind("Loai") %>' CssClass="form-select form-select-sm">
@@ -95,14 +93,14 @@
                 </asp:TemplateField>
 
                 <asp:TemplateField HeaderText="Giống">
-                    <ItemTemplate><%# Eval("Giong") %></ItemTemplate>
+                    <ItemTemplate><%#: Eval("Giong") %></ItemTemplate>
                     <EditItemTemplate>
-                        <asp:TextBox ID="txtEditGiong" runat="server" Text='<%# Bind("Giong") %>' CssClass="form-control form-control-sm" />
+                        <asp:TextBox ID="txtEditGiong" runat="server" MaxLength="100" Text='<%# Bind("Giong") %>' CssClass="form-control form-control-sm" />
                     </EditItemTemplate>
                 </asp:TemplateField>
 
                 <asp:TemplateField HeaderText="Cân nặng (kg)" ItemStyle-CssClass="text-center">
-                    <ItemTemplate><%# Eval("CanNang") %> kg</ItemTemplate>
+                    <ItemTemplate><%#: Eval("CanNang") %> kg</ItemTemplate>
                     <EditItemTemplate>
                         <asp:TextBox ID="txtEditCanNang" runat="server" Text='<%# Bind("CanNang") %>' CssClass="form-control form-control-sm" />
                     </EditItemTemplate>
@@ -112,17 +110,17 @@
 
                 <asp:TemplateField HeaderText="Thao tác" ItemStyle-CssClass="text-center" ItemStyle-Width="160px">
                     <ItemTemplate>
-                        <asp:LinkButton ID="btnEdit" runat="server" CommandName="Edit" CssClass="btn btn-sm btn-outline-primary me-1">
+                        <asp:LinkButton ID="btnEdit" runat="server" CausesValidation="false" CommandName="Edit" CssClass="btn btn-sm btn-outline-primary me-1">
                             <i class="fa-solid fa-pen"></i> Sửa
                         </asp:LinkButton>
-                        <asp:LinkButton ID="btnDelete" runat="server" CommandName="Delete" CssClass="btn btn-sm btn-outline-danger"
+                        <asp:LinkButton ID="btnDelete" runat="server" CausesValidation="false" CommandName="Delete" CssClass="btn btn-sm btn-outline-danger"
                             OnClientClick="return confirm('Bạn có chắc muốn xóa hồ sơ thú cưng này?');">
                             <i class="fa-solid fa-trash"></i> Xóa
                         </asp:LinkButton>
                     </ItemTemplate>
                     <EditItemTemplate>
-                        <asp:LinkButton ID="btnUpdate" runat="server" CommandName="Update" CssClass="btn btn-sm btn-success me-1">Lưu</asp:LinkButton>
-                        <asp:LinkButton ID="btnCancel" runat="server" CommandName="Cancel" CssClass="btn btn-sm btn-secondary">Hủy</asp:LinkButton>
+                        <asp:LinkButton ID="btnUpdate" runat="server" CausesValidation="false" CommandName="Update" CssClass="btn btn-sm btn-success me-1">Lưu</asp:LinkButton>
+                        <asp:LinkButton ID="btnCancel" runat="server" CausesValidation="false" CommandName="Cancel" CssClass="btn btn-sm btn-secondary">Hủy</asp:LinkButton>
                     </EditItemTemplate>
                 </asp:TemplateField>
             </Columns>
