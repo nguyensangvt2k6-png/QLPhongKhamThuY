@@ -61,8 +61,10 @@
     <Reference Include="System.EnterpriseServices" />
   </ItemGroup>
   <ItemGroup>
+    <Content Include="Admin_BacSi.aspx" />
     <Content Include="Admin_DichVu.aspx" />
     <Content Include="Admin_LichHen.aspx" />
+    <Content Include="BacSi.aspx" />
     <Content Include="bin\QLPhongKhamThuY.dll" />
     <Content Include="bin\QLPhongKhamThuY.pdb" />
     <Content Include="DatLich.aspx" />
@@ -78,6 +80,12 @@
     <Content Include="ThuCung.aspx" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Admin_BacSi.aspx.cs">
+      <DependentUpon>Admin_BacSi.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Admin_BacSi.aspx.designer.cs">
+      <DependentUpon>Admin_BacSi.aspx</DependentUpon>
+    </Compile>
     <Compile Include="Admin_DichVu.aspx.cs">
       <DependentUpon>Admin_DichVu.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -91,6 +99,12 @@
     </Compile>
     <Compile Include="Admin_LichHen.aspx.designer.cs">
       <DependentUpon>Admin_LichHen.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="BacSi.aspx.cs">
+      <DependentUpon>BacSi.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="BacSi.aspx.designer.cs">
+      <DependentUpon>BacSi.aspx</DependentUpon>
     </Compile>
     <Compile Include="DatLich.aspx.cs">
       <DependentUpon>DatLich.aspx</DependentUpon>

@@ -1,0 +1,24 @@
+digraph UC {
+graph [bgcolor="white", rankdir=LR, pad=.35, nodesep=.35, ranksep=1.0, splines=polyline, fontname="DejaVu Sans", fontsize=21, labelloc=t, label="USE CASE — PHÂN HỆ SV2"];
+node [fontname="DejaVu Sans", fontsize=12];
+edge [dir=none, color="#64748b", penwidth=1.2];
+visitor [shape=box, style="rounded,filled", fillcolor="#E2E8F0", color="#94A3B8", label="«actor»\nNgười xem"];
+admin [shape=box, style="rounded,filled", fillcolor="#E2E8F0", color="#94A3B8", label="«actor»\nQuản trị viên"];
+subgraph cluster_sys { label="Hệ thống PetCare Clinic"; fontsize=14; color="#0F766E"; penwidth=1.6; style="rounded"; margin=20;
+list [shape=ellipse, style=filled, fillcolor="#F0FDFA", color="#0F766E", label="Xem danh sách bác sĩ", width=2.7];
+view [shape=ellipse, style=filled, fillcolor="#F0FDFA", color="#0F766E", label="Xem bảng quản trị bác sĩ", width=2.7];
+add [shape=ellipse, style=filled, fillcolor="#F0FDFA", color="#0F766E", label="Thêm bác sĩ", width=2.7];
+edit [shape=ellipse, style=filled, fillcolor="#F0FDFA", color="#0F766E", label="Sửa bác sĩ", width=2.7];
+delete [shape=ellipse, style=filled, fillcolor="#F0FDFA", color="#0F766E", label="Xóa bác sĩ", width=2.7];
+search [shape=ellipse, style=filled, fillcolor="#F0FDFA", color="#0F766E", label="Tìm kiếm bác sĩ", width=2.7];
+{rank=same; list; view; add; edit; delete; search;}
+}
+{rank=same; visitor;}
+visitor -> list;
+list -> admin;
+view -> admin;
+add -> admin;
+edit -> admin;
+delete -> admin;
+search -> admin;
+}

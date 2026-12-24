@@ -1,0 +1,9 @@
+﻿[OK] 36 file gốc giữ nguyên từng byte (gồm Site.Master, code các SV khác, Web.config và .sln); chỉ csproj thay đổi.
+[OK] XML csproj hợp lệ; mọi Content/Compile/None đều tồn tại, không có mục trùng hoặc tham chiếu bin/obj cũ.
+[OK] BacSi: Page directive, class, sự kiện, designer, file csproj khớp.
+[OK] Admin_BacSi: Page directive, class, sự kiện, designer, file csproj khớp.
+[OK] SQL giữ nguyên đúng 6 câu CREATE TABLE và 6 INSERT (toàn bộ dữ liệu mẫu) so với Word.
+[OK] SQL có kiểm tra DB đang dùng, không DROP DATABASE.
+[OK] Có kiểm tra quyền Admin, tham số SQL, xử lý lỗi khóa ngoại 547 và kiểm tra dữ liệu trong code.
+[OK] 3 hình PNG sơ đồ mở được, đã quan sát trực tiếp.
+[CHƯA KIỂM THỬ] Build bằng MSBuild/.NET Framework, IIS Express, thực thi SQL Server, CRUD/postback, giao diện và hồi quy trên Windows; môi trường hiện tại không có bộ công cụ này.

@@ -1,0 +1,35 @@
+flowchart LR
+    G["Khách vãng lai"]
+    C["Khách hàng"]
+    A["Admin"]
+    subgraph WEB["Website PetCare"]
+        U1(["Xem danh sách dịch vụ"])
+        U2(["Xem danh sách bác sĩ"])
+        U3(["Đăng ký"])
+        U4(["Đăng nhập"])
+        U5(["Quản lý thú cưng"])
+        U6(["Đặt lịch khám"])
+        U7(["Xem lịch hẹn của tôi"])
+        U8(["Quản lý dịch vụ"])
+        U9(["Quản lý bác sĩ"])
+        U10(["Duyệt và quản lý lịch hẹn"])
+        U11(["Đăng xuất"])
+    end
+    G --- U1
+    G --- U2
+    G --- U3
+    G --- U4
+    C --- U1
+    C --- U2
+    C --- U4
+    C --- U5
+    C --- U6
+    C --- U7
+    C --- U11
+    A --- U1
+    A --- U2
+    A --- U4
+    A --- U8
+    A --- U9
+    A --- U10
+    A --- U11

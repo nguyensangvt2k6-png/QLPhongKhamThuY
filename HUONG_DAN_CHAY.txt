@@ -1,0 +1,87 @@
+HƯỚNG DẪN CHẠY PROJECT PETCARE — BẢN ĐÃ GHÉP SV2
+================================================
+
+A. MỞ PROJECT
+1. Giải nén toàn bộ ZIP, không chạy .sln trực tiếp trong ZIP.
+2. Mở QLPhongKhamThuY.sln bằng Visual Studio 2022 (hoặc bản có hỗ trợ Web Forms).
+3. Visual Studio Installer cần workload ASP.NET and web development và
+   .NET Framework 4.7.2 Targeting Pack / Developer Pack.
+4. Không cần tạo project mới, không cần copy thêm 6 file SV2.
+
+B. CƠ SỞ DỮ LIỆU
+1. Mở SSMS, kết nối SQL Server của bạn, ghi nhớ Server name.
+2. Nếu đã có database QLPhongKhamThuY đầy đủ 6 bảng, giữ nguyên database.
+   Không chạy script.sql trên database đang làm việc. Sao lưu trước khi thay đổi.
+3. Nếu chưa có database (hoặc database trống), mở script.sql và Execute (F5).
+   Script giữ nguyên schema/dữ liệu mẫu của file Word, nhưng không DROP DATABASE.
+   Nếu đã có bảng, script báo lỗi 50002 và dừng thay vì ghi đè.
+   Không dùng script này để nâng cấp database 5 bảng đang chứa dữ liệu.
+4. Kiểm tra bằng TaiLieu_SV2/KiemTra_CSDL.sql (chỉ đọc dữ liệu).
+   Dữ liệu mới: TaiKhoan 5, ThuCung 12, ChuyenKhoa 6, BacSi 8, DichVu 6, LichHen 10.
+
+C. KẾT NỐI VÀ BUILD
+1. Trong project mở Web.config.
+   Connection string name="QLPhongKhamThuY".
+   Mặc định: Data Source=.\SQLEXPRESS;Initial Catalog=QLPhongKhamThuY;Integrated Security=True
+2. Nếu tên Server khác, sửa riêng Data Source thành tên kết nối SSMS.
+   Với Windows Authentication giữ Integrated Security=True.
+   Nếu dùng SQL Authentication phải cấu hình tài khoản SQL phù hợp, không commit mật khẩu.
+3. Build > Clean Solution, Build > Rebuild Solution (Ctrl+Shift+B để Build).
+4. Chuột phải Default.aspx > Set as Start Page; Ctrl+F5 chạy IIS Express.
+5. Nếu Visual Studio yêu cầu trust chứng chỉ local HTTPS, làm theo hộp thoại của máy bạn.
+6. Nếu báo lỗi target framework, cài targeting pack 4.7.2; không đổi framework toàn nhóm tùy tiện.
+
+D. KIỂM THỬ SV2
+Tài khoản dữ liệu mẫu (chỉ để demo local):
+  admin / 123456
+  khach1 / 123456
+
+1. Khi chưa đăng nhập: menu Bác sĩ hiển thị 8 bác sĩ mẫu, khoa, chuyên môn, SĐT.
+2. Đăng nhập admin > Quản trị Admin > Quản lý Bác sĩ.
+3. Thêm: BS. Nguyễn Văn Minh (TEST SV2), khoa Nội & Khám Tổng Quát,
+   chuyên môn Khám thú cưng, SĐT 0901234568, tên ảnh để trống.
+   Danh sách dự kiến tăng từ 8 lên 9.
+4. Nhấn Sửa ở dòng vừa thêm; form phía trên chuyển sang trạng thái sửa.
+   Đổi chuyên môn và SĐT; nhấn Lưu thay đổi.
+5. Thử để trống tên hoặc khoa, nhập SĐT chữ; chương trình phải từ chối lưu.
+6. Tìm tên Minh, tìm tên khoa/chuyên môn/SĐT; nút Tất cả xóa bộ lọc.
+7. Đăng xuất admin, vào khach1 và Đặt lịch khám; chọn khoa vừa thêm,
+   kiểm tra danh sách bác sĩ có tên mới. Không cần tạo lịch để test danh sách.
+8. Đăng xuất/đăng nhập admin và xóa bác sĩ TEST; xác nhận xóa.
+   Danh sách dự kiến trở về 8 nếu không có dữ liệu khác.
+9. Thử xóa bác sĩ mẫu: dự kiến bị từ chối do lịch hẹn (cả 8 bác sĩ mẫu có lịch).
+   Không xóa lịch hẹn để vượt khóa ngoại.
+10. Đăng nhập khach1 hoặc chưa đăng nhập, gõ URL Admin_BacSi.aspx:
+    phải chuyển về DangNhap.aspx, không được thực hiện thao tác quản trị.
+11. Kiểm tra trở lại trang chủ, Dịch vụ, Thú cưng, Đặt lịch và Admin Lịch hẹn.
+    Các source này giữ nguyên, nhưng vẫn cần kiểm thử hồi quy trên máy Windows.
+
+E. HÌNH ẢNH
+ZIP gốc không có ảnh bác sĩ. Nếu chưa có ảnh, trang dùng biểu tượng Font Awesome.
+Có thể thêm ảnh được phép sử dụng vào QLPhongKhamThuY/Images/.
+Trong Visual Studio dùng Add > Existing Item để đưa ảnh vào project (Build Action: Content).
+Tên ảnh mẫu trong SQL: bs1.jpg đến bs8.jpg. Admin nhập tên file, không phải URL.
+Không có chức năng upload ảnh trực tuyến trong phiên bản này.
+
+F. TÀI LIỆU SV2
+TaiLieu_SV2 có ERD.png, UseCase_TongQuat.png và UseCase_SV2.png, file .dot để chỉnh sửa.
+ERD mô tả đủ 6 bảng, kiểu cột, khóa và 6 quan hệ. Ảnh Use Case dùng ký hiệu UML
+actor dạng hộp với stereotype «actor» và oval chức năng.
+File .mmd là mã Mermaid tham khảo thêm.
+script.sql tại cùng cấp Solution là bản khởi tạo database mới.
+KIEM_TRA_TINH.txt ghi các kiểm tra thực hiện trước khi bàn giao.
+Các ảnh sơ đồ không phải screenshot website thực tế; cần tự chụp màn hình khi demo.
+
+G. PHẠM VI VÀ GIỚI HẠN
+- Công nghệ: ASP.NET Web Forms, C#, .NET Framework 4.7.2, Bootstrap chung.
+- SV2 dùng Repeater và SqlDataSource ở trang khách; GridView/SqlDataSource để xem/tìm,
+  SqlCommand có tham số để thêm, sửa, xóa. Dùng chung Site.Master.
+- Phân quyền kiểm tra Session MaTK và Quyen=Admin phía máy chủ mỗi request.
+- Nút Đặt lịch mở trang DatLich.aspx chung; chọn khoa và bác sĩ tại form của SV4.
+  Không sửa form của SV4 để tự chọn bác sĩ từ URL.
+- File csproj thêm 6 file SV2, thư mục Images và bỏ mục bin/obj sinh tự động.
+  Giữ nguyên các trang khác, Site.Master, Web.config và .sln của nhóm.
+- Đã kiểm tra tĩnh đối chiếu code, schema, project và ZIP; chưa Build/Run thực tế trên
+  Windows/IIS Express hoặc chạy SQL Server trong môi trường này.
+- Tài khoản mẫu lưu mật khẩu dạng văn bản theo code nhóm; chỉ dùng cho đồ án local.
+  Chưa thực hiện kiểm thử bảo mật đầy đủ; không triển khai production nguyên trạng.

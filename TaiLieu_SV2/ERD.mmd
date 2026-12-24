@@ -1,0 +1,52 @@
+erDiagram
+    TaiKhoan ||--o{ ThuCung : "so huu"
+    TaiKhoan ||--o{ LichHen : "dat lich"
+    ThuCung ||--o{ LichHen : "duoc kham"
+    ChuyenKhoa ||--o{ BacSi : "co"
+    BacSi ||--o{ LichHen : "phu trach"
+    DichVu ||--o{ LichHen : "duoc chon"
+    TaiKhoan {
+        int MaTK PK
+        varchar TenDangNhap UK
+        varchar MatKhau
+        nvarchar HoTen
+        varchar SDT
+        nvarchar Quyen
+    }
+    ThuCung {
+        int MaThuCung PK
+        int MaTK FK
+        nvarchar TenThuCung
+        nvarchar Loai
+        nvarchar Giong
+        float CanNang
+    }
+    ChuyenKhoa {
+        int MaKhoa PK
+        nvarchar TenKhoa
+        nvarchar MoTa
+    }
+    BacSi {
+        int MaBS PK
+        int MaKhoa FK
+        nvarchar TenBS
+        nvarchar ChuyenMon
+        varchar SDT
+        varchar HinhAnh
+    }
+    DichVu {
+        int MaDV PK
+        nvarchar TenDV
+        decimal DonGia
+        nvarchar MoTa
+    }
+    LichHen {
+        int MaLichHen PK
+        int MaTK FK
+        int MaThuCung FK
+        int MaBS FK
+        int MaDV FK
+        date NgayKham
+        nvarchar GioKham
+        nvarchar TrangThai
+    }

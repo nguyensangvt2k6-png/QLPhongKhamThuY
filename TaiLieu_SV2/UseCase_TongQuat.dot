@@ -1,0 +1,41 @@
+digraph UC {
+graph [bgcolor="white", rankdir=LR, pad=.35, nodesep=.35, ranksep=1.0, splines=polyline, fontname="DejaVu Sans", fontsize=21, labelloc=t, label="USE CASE — TỔNG QUÁT"];
+node [fontname="DejaVu Sans", fontsize=12];
+edge [dir=none, color="#64748b", penwidth=1.2];
+guest [shape=box, style="rounded,filled", fillcolor="#E2E8F0", color="#94A3B8", label="«actor»\nKhách vãng lai"];
+client [shape=box, style="rounded,filled", fillcolor="#E2E8F0", color="#94A3B8", label="«actor»\nKhách hàng"];
+admin [shape=box, style="rounded,filled", fillcolor="#E2E8F0", color="#94A3B8", label="«actor»\nQuản trị viên"];
+subgraph cluster_sys { label="Hệ thống PetCare Clinic"; fontsize=14; color="#0F766E"; penwidth=1.6; style="rounded"; margin=20;
+home [shape=ellipse, style=filled, fillcolor="#F0FDFA", color="#0F766E", label="Xem trang chủ / dịch vụ", width=2.7];
+doc [shape=ellipse, style=filled, fillcolor="#F0FDFA", color="#0F766E", label="Xem danh sách bác sĩ", width=2.7];
+reg [shape=ellipse, style=filled, fillcolor="#F0FDFA", color="#0F766E", label="Đăng ký", width=2.7];
+login [shape=ellipse, style=filled, fillcolor="#F0FDFA", color="#0F766E", label="Đăng nhập", width=2.7];
+pet [shape=ellipse, style=filled, fillcolor="#F0FDFA", color="#0F766E", label="Quản lý thú cưng", width=2.7];
+book [shape=ellipse, style=filled, fillcolor="#F0FDFA", color="#0F766E", label="Đặt lịch khám", width=2.7];
+history [shape=ellipse, style=filled, fillcolor="#F0FDFA", color="#0F766E", label="Xem lịch hẹn cá nhân", width=2.7];
+svc [shape=ellipse, style=filled, fillcolor="#F0FDFA", color="#0F766E", label="Quản lý dịch vụ", width=2.7];
+doctors [shape=ellipse, style=filled, fillcolor="#F0FDFA", color="#0F766E", label="Quản lý bác sĩ", width=2.7];
+approve [shape=ellipse, style=filled, fillcolor="#F0FDFA", color="#0F766E", label="Duyệt / quản lý lịch hẹn", width=2.7];
+logout [shape=ellipse, style=filled, fillcolor="#F0FDFA", color="#0F766E", label="Đăng xuất", width=2.7];
+{rank=same; home; doc; reg; login; pet; book; history; svc; doctors; approve; logout;}
+}
+{rank=same; guest; client;}
+guest -> home;
+guest -> doc;
+guest -> reg;
+guest -> login;
+client -> home;
+client -> doc;
+client -> login;
+client -> pet;
+client -> book;
+client -> history;
+client -> logout;
+home -> admin;
+doc -> admin;
+login -> admin;
+svc -> admin;
+doctors -> admin;
+approve -> admin;
+logout -> admin;
+}
